@@ -1,0 +1,23 @@
+// Points on the model in Blender coordinates. Last two fields are the preferred camera angles.
+export const motifs=[
+[['Hlače','Očetove praznične hlače poudarijo Tilkovo nesamostojnost. Vloga ženina mu je prevelika.',-.38,-.64,.42,-.22,.31],['Hiša','Pahovčev prag je meja med zamišljeno poroko in srečanjem, ki se konča s smehom.',.57,.14,.67,-.56,.48]],
+[['Krožnik','Ena jed določa ves Bitičev dan. Njegov obred je nadomestil človeško bližino.',-.2,-.12,.8,-.25,.84],['Kozarec','Zadnji večer namesto obedovanja veliko pije. Porušeni obred pokaže, kako globoko ga je prizadela zavrnitev.',1.28,.49,1.3,-.67,.24]],
+[['Vodnjak','Kapljice se vedno vračajo v kotanjo. Njihovo kroženje ponazarja misli, ki se ne morejo odtrgati od Angele.',0,-.52,1.32,-.22,.54],['Luna','Na začetku sanjavo drsi mimo, v zadnji kitici pa moti govorčev mir. Spremenil se je naš vpogled v njegovo doživljanje.',.83,1.06,2.2,-.08,.22]],
+[['Lokomotiva','Vlak s silo vleče govorca v tujino. Njegov nepopustljivi ritem slišiš vsakič, ko se vrne odpev.',1.64,-.34,1.44,-.92,.28],['Pokrajina','Drevesa mirujejo, a potniku se zdi, da bežijo. Optični učinek postane podoba izgube doma.',-.48,.99,1.34,-2.86,.42]],
+[['Krošnja','Izjemno bujno drevo obiskovalcem vrača življenjsko moč. Zakaj je prav to drevo tako drugačno?',.06,0,2.54,-.58,.65],['Korenine','Lobanje med koreninami razkrijejo ceno cvetenja. Spodnji del prizora spremeni pomen zgornjega.',.39,-.93,.2,-.17,.09]],
+[['Gregor','Zunanja podoba je tuja, misli in skrb za družino so še človeške. Točna vrsta mrčesa ostane neznana.',0,-.55,.59,-.26,.78],['Vrata','Kdo lahko odloča, kdaj se vrata odprejo? Z izgubo nadzora nad sobo Gregor izgublja tudi mesto med domačimi.',.06,.87,1.42,.48,.28],['Jabolko','Sadje v očetovih rokah postane znamenje nasilja in zavrnitve. Gregorjeva rana se ne zaceli.',1.44,.15,.3,-.63,.43]],
+[['Zlato','Palice predstavljajo materialno vrednost. Kosovel z zamenjavo besed pokaže, da je vsaka sodba odvisna od merila.',1.17,-.83,.5,-.88,.65],['Neskončnost','Kaj se zgodi z vrednostjo, če nič in neskončnost pomenita isto? Enačbo preberi kot provokacijo.',0,0,1.26,0,.1],['Gnoj','Iz odpadka lahko zraste nekaj dragocenega. Prva trditev ima v kmečkem svetu praktičen smisel.',-1.11,-.68,.37,.45,.58]],
+[['Tina','Med množico ima Tina oseben cilj. Hodi za očetom, a njen molčeči strah je nasprotje njegovega glasnega besa.',0,-.47,1.03,-.33,.23],['Soteska','Utesnjena pot med skalami je vizualni opomnik na dolg napor in stopnjevanje notranje stiske.',0,.68,.05,.22,1.04]],
+[['Karnice','Posest je vir moči in pogoj za družinsko veljavo. Karničniki jo postavijo pred srečo ljudi.',.56,.49,1.22,-.58,.63],['Meta','Služkinja se kljub kaznovanju ne odpove ne ljubezni ne otrokom. Primerjaj njeno odločnost z Ožbejevim odlašanjem.',-.51,-.61,1.25,.46,.28],['Otroci','Tri figurice predstavljajo devet otrok. Kakor drevesa samorastniki preživijo v neugodnih razmerah.',.61,-.77,.68,-.52,.23]],
+[['Zabojček','Bergmannov denar omogoči naložbe, a prinese tudi skrivnost. Režonja si prisvojitev upravičuje s svojo vojno izkušnjo.',-.53,-.68,.71,.44,.69],['Njiva','Zemlja iz agrarne reforme pomeni varnost. Ob smrti je ista zemlja tudi cilj njegove zadnje poti.',1.42,.62,.06,-1.17,.93]],
+[['Cvetovi','Nežnost in bela barva pripadata ljubezenskemu prizoru. Ko ju govorec poveže z grobovi, postaneta znamenje spomina.',.15,-.76,2.32,-.34,.4],['Grobovi','Poglej za cvetove. Temni grobovi v drugi kitici prekinejo idilo in razkrijejo ozadje vojne.',-.67,.7,.73,2.85,.29]],
+[['Zvonci','Zvonci so namenjeni drugim. Tantadrujeva pesem o njih razkriva njegovo skrb za ljudi, ki trpijo.',0,-.28,1.06,.13,.16],['Zvonjenje','Zvok v zgodbi tudi prikliče vaščane. Loči male zvonce, ki jih Tantadruj zbira, od zvonjenja na pokopališču.',1.28,.45,1.24,-1.02,.52]],
+[['Otok','Od daleč je komaj viden. Nestalna podoba ponazarja cilj, v katerega lahko verjamemo, četudi ga ne vidimo.',.45,.42,1.21,-.56,.46],['Morje','Voda razkriva in prekriva otok. Njeno gibanje spremlja prehode od vere do dvoma.',1.21,-1.01,0,-.28,1.05],['Ladja','Z novo ladjo se v peti kitici vrne možnost iskanja. Govorec spet zatrdi, da otok obstaja.',-1.19,-.72,.59,.78,.26]]
+]
+export const verse={
+ 3:['Noč trudna|molči,|nezamudna|beži|čez mestni trg luna sanjava.',[0,0,0,0,1],'ABABC'],
+ 4:['Pošastno sopihajoč|kot demon vlak gre v noč.',[0,2],'AA'],
+ 7:['Gnoj je zlato|in zlato je gnoj.|Oboje = 0|0 = ∞|∞ = 0|A B <|1, 2, 3.',[0,0,1,1,1,2,2],''],
+ 11:['Beli so, beli so češnje cvetovi,|temni, pretemni so talcev grobovi.|Kakor ponosni galebi nad vodo,|taki so pali za našo svobodo.',[3,4,5,5],'AABB'],
+ 13:['Je južni otok. Je.|Daleč v neznanem morju|je pika na obzorju.|Je lisa iz meglè.',[1,0,0,0],'ABBA']
+}
