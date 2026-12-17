@@ -13,3 +13,9 @@ Vsebina je v datotekah data.js, guide.js, poems.js in motifs.js. Povezave do bes
 ## Modeli
 
 Skript models.py je namenjen prazni seji Blenderja 5.3 v korenski mapi projekta. Ob zagonu odstrani predmete iz trenutne scene in znova izvozi modele v docs/models. Za prikaz se uporablja Three.js r180. Licence knjižnice in pisav DM Sans ter Lora so ob datotekah v mapi docs.
+
+## Animirane zgodbe
+
+[Pet obnov v 27 prizorih](https://thevihara.github.io/knjizevnost/#animacije) sledi šolskim zapiskom. Vsebina, razlage in vprašanja so v `docs/stories.js`. Predvajanje, upravljanje s tipkovnico in dotikom ter vajo razvrščanja slik ureja `docs/player.js`. Premike likov in postavitev prizorov določa `docs/theatre.js`.
+
+Za izvoz likov in predmetov prek Blender MCP zaženi `story_models.py` v ločeni prazni seji Blenderja v korenu projekta. Uporablja funkcije iz `models.py` in prepiše datoteke v `docs/stage`. V `docs/posters` so posnetki posameznih prizorov v načinu z zmanjšanim gibanjem pri velikosti 800 × 450. Služijo tudi kot nadomestni prikaz brez WebGL.

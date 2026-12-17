@@ -23,9 +23,9 @@ export const poems={
   ],
   "7": [
     "Gnoj je zlato\nin zlato je gnoj.",
-    "Oboje = 0\n0 = ∞\n∞  = 0\nA B <\n1, 2, 3.",
+    "Oboje = 0\n0 = ∞\n∞  = 0\nAB = <\n1, 2, 3.",
     "Kdor nima duše,\nne potrebuje zlata,\nkdor ima dušo,\nne potrebuje gnoja.",
-    "I, A."
+    "I; A."
   ],
   "11": [
     "Bosa pojdiva, dekle, obsorej,\nbosa pojdiva prek zemlje trpeče,\nsredi razsanjanih češnjevih vej\nsežem ti nežno v dlani koprneče.",
@@ -36,6 +36,6 @@ export const poems={
 export const notes={
 3:['Poslušaj, kako se po kratkih vrsticah glas podaljša. Preberi še enkrat in s prstom spremljaj valovanje verza.','Poveži šumenje z govorčevimi mislimi. V obeh primerih se isto gibanje ponavlja brez konca.','Kaplje in želje se gibajo navzgor. Elizij in Angela sta visoko, zunaj dosega.','Primerjaj prvih pet vrstic z začetkom. Po vrnitvi znanega prizora se pokaže razlika med njim in njo.'],
 4:['Notranja rima vlak – mrak in vprašanje dekletu. Žvižg zveni kot jok.','Opazi val in skale. Mehkoba vode pomaga narisati obris Ljubljane, ki se izgublja iz vida.','Prvi odpev. Preberi ga sunkovito in poudari šumnike.','Breza postane zakleta kraljična. Kratki utrinki dajejo občutek pogleda skozi okno.','Odpev ponovi isto opozorilo. Napetost med prijazno pokrajino in grozečim vlakom ostaja.','Govorec bi raje izgubil svetlobo kot gledal odhajanje domače pokrajine.','Domovina postane mati. Ponavljanje besede tesnó okrepi prošnjo po objemu. Milijon src je pretiravanje.','Govorec pozove zvezde, naj se povežejo v venec. Z osebnega slovesa preide na stoletja skupne bolečine.','Zarja dobi škrlatno oblačilo. S svetlobo bi pregnala črnino dolgega žalovanja.','Nežno prošnjo preseka odpev. Določi, kje se spremeni zven.','Planine so kakor zamrznjen val, zvezde kakor budni plameni. Govorcu se zdi, da ga edine spremljajo.','Trikratni Kamor razširi domovino v ves svet. Poslušaj ujemanje koncev tleh, valeh, ljudeh.','Kratek ukaz prekine sanjarjenje. Preberi ga po premoru.','V odpev vstopi potnik. Tuja zarja odgovori na njegovo prejšnjo željo po svetlem jutru.'],
-7:['A B → B A. Najprej razmisli kakor kmet, nato kakor kritik pohlepa.','Poskusi znake prebrati na glas. Na papirju jih lahko dojameš hkrati, pri glasnem branju pa potrebuješ zaporedje.','Obkroži zanikanja. Po zamenjavi gnoja in zlata se spremeni še merilo za vrednost.','V tem prepisu je med črkama vejica. Za ustni odgovor razloži, kako ločilo vpliva na izgovor.'],
+7:['A B → B A. Najprej razmisli kakor kmet, nato kakor kritik pohlepa.','Poskusi znake prebrati na glas. Na papirju jih lahko dojameš hkrati, pri glasnem branju pa potrebuješ zaporedje.','Obkroži zanikanja. Po zamenjavi gnoja in zlata se spremeni še merilo za vrednost.','Med glasovoma napravi premor. Na kaj te spominja zvok? Razloži posmeh človeku.'],
 11:['Z dvojino govorec ustvari skupni prostor. Pomisli, kaj pomeni hoditi bos po trpeči zemlji.','Preberi barvi drugo za drugo. Z zaporedno rimo cvetovi – grobovi pesnik zveže nasprotni podobi.','Prvi verz se ponovi dobesedno, zadnji pa šele zdaj razkrije namen poti.']
 }

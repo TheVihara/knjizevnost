@@ -17,7 +17,7 @@ export const motifs=[
 export const verse={
  3:['Noč trudna|molči,|nezamudna|beži|čez mestni trg luna sanjava.',[0,0,0,0,1],'ABABC'],
  4:['Pošastno sopihajoč|kot demon vlak gre v noč.',[0,2],'AA'],
- 7:['Gnoj je zlato|in zlato je gnoj.|Oboje = 0|0 = ∞|∞ = 0|A B <|1, 2, 3.',[0,0,1,1,1,2,2],''],
- 11:['Beli so, beli so češnje cvetovi,|temni, pretemni so talcev grobovi.|Kakor ponosni galebi nad vodo,|taki so pali za našo svobodo.',[3,4,5,5],'AABB'],
+ 7:['Gnoj je zlato|in zlato je gnoj.|Oboje = 0|0 = ∞|∞ = 0|AB = <|1, 2, 3.|Kdor nima duše,|ne potrebuje zlata,|kdor ima dušo,|ne potrebuje gnoja.|I; A.',[0,0,1,1,1,2,2,3,3,3,3,4],''],
+ 11:['Bosa pojdiva, dekle, obsorej,|bosa pojdiva prek zemlje trpeče,|sredi razsanjanih češnjevih vej|sežem ti nežno v dlani koprneče.|Beli so, beli so češnje cvetovi,|temni, pretemni so talcev grobovi.|Kakor ponosni galebi nad vodo,|taki so pali za našo svobodo.|Bosa pojdiva, dekle, obsorej,|bosa pojdiva med bele cvetove,|v krilo nalomiva češnjevih vej,|da jih poneseš na talcev grobove.',[0,9,6,7,8,4,5,5,1,3,6,6],'ABABAABBABAB'],
  13:['Je južni otok. Je.|Daleč v neznanem morju|je pika na obzorju.|Je lisa iz meglè.',[1,0,0,0],'ABBA']
 }
