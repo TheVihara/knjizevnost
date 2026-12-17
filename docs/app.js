@@ -1,4 +1,5 @@
 import {stories} from './stories.js'
+import {setting,introduction,ribbon,fullStory,bindGuide,explain} from './learn.js'
 import {storyboard,mountStory,discussion} from './player.js'
 import {poems,notes} from './poems.js'
 import {motifs,verse} from './motifs.js'
@@ -66,7 +67,7 @@ function library(home){
  main.innerHTML=`${home?`<section class="hero"><div class="wrap intro"><div>
  ${label('Ustno ocenjevanje &nbsp; · &nbsp; 2026/27')}
  <h1>Književnost<br><em>v slikah</em></h1>
- <p>Razišči 13 del v slikah. Pet obnov lahko zdaj predvajaš kot animirane 3D-zgodbe.</p>
+ <p>Pri vsakem od 13 del najprej spoznaj osebe, njihove razloge in težje besede. Nato sledi zgodbi korak za korakom.</p>
  <div class="actions">${link(go(),done.size===13?'Ponovi snov':done.size?'Nadaljuj učenje':'Začni z učenjem')}<a class="btn outline" href="#animacije">${icon('play')} Animirane zgodbe</a></div></div>
  <img src="hero.webp" alt="Iz odprte knjige se dviga gorska pokrajina z reko in vasjo." fetchpriority="high"></div></section>`:''}
  <section class="wrap library"><div class="row"><h2>${home?'Literarna dela':'Shranjena dela'} <span class="counter" aria-live="polite"></span></h2>
@@ -98,7 +99,9 @@ function readLine(w,i){
  const [n,ex,desc]=w.devices[verse[w.id][1][i]]
  return `<strong>${n}</strong><h3>${ex}</h3><p>${desc}</p>`
 }
+let currentStep=0
 function lesson(w){
+ currentStep=0
  const id=w.id
  main.innerHTML=`<section class="wrap page lesson"><div class="row">${back}${stories[id]?`<a href="#animacije">${icon('play',16)} Animirane zgodbe</a>`:`<span>Delo ${num(id)} / 13</span>`}</div>
  <div class="lessonTop"><div>${tag(w)}<h1>${w.title}</h1><p class="by">${w.author} · ${w.life}</p><div class="facts"><span>${w.poem?'Lirika':'Epika'}</span><span>${w.kind}</span><span>${w.date}</span></div>
@@ -107,7 +110,7 @@ function lesson(w){
  <div class="motives"><div class="chips"><b>Razišči motive</b>${motifs[id-1].map(([n],j)=>`<button data-spot="${j}" aria-pressed="false">${n}</button>`).join('')}</div><p id="meaning" aria-live="polite"></p></div>
  <div class="tabs">${tabs.map((t,i)=>`<button data-tab="${i}"><span class="tabFull">${i===3?icon('mic',17):''}${i===2&&w.poem?'Pesniška sredstva':t}</span><span class="tabShort">${['Vsebina','Avtor in čas','Slog','Ustno'][i]}</span></button>`).join('')}</div>
  <div id="content"></div><div class="row bottom"><button class="btn outline" data-done="${id}"></button><button class="btn" id="next"></button></div></section>`
- if(stories[id]){
+ {
    const top=$('.lessonTop'),model=$('.model'),extra=document.createElement('section')
    top.classList.add('withStory')
    extra.className='explore'
@@ -117,7 +120,12 @@ function lesson(w){
    topic.append($('blockquote'),$('.motives'))
    extra.append(model,topic)
    $('.bottom').after(extra)
+   top.firstElementChild.insertAdjacentHTML('beforeend',setting(id))
+   top.insertAdjacentHTML('beforeend',`<div class="cover landscape">${art(id)}</div>`)
    top.append($('.lessonTop .actions'))
+   explain($('.withStory .facts'),id)
+   explain($('.withStory .tag'),id)
+   explain($('.explore blockquote'),id)
  }
  const view=$('#view'),signal=controller.signal
  import('./scene.js').then(m=>!signal.aborted&&m.show(view,id,signal)).catch(()=>{if(!signal.aborted)view.querySelector('span').textContent='Ilustracija'})
@@ -135,7 +143,7 @@ function tab(w,i){
  document.querySelectorAll('[data-tab]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  const scheme=schemes[w.id]
  const content=[
- ()=>`${story?storyboard(w):`<h2>${w.poem?'Pot skozi pesem':'Potek zgodbe'}</h2><div class="flow">${w.steps.map(([a,b],j)=>`<div><b>${num(j+1)}</b><h3>${a.replace(/^\d · /,'')}</h3>${b}</div>`).join('')}</div>`}
+ ()=>`${introduction(w)}${ribbon(w)}${story?storyboard(w):fullStory(w)}
  <div class="note"><h3>${w.poem?'Glas, ritem in zgradba':'Pripovedovalec in zgradba'}</h3>${w.form}${scheme?rhyme(scheme[0])+scheme[1]:''}</div>${poem(w)}`,
  ()=>`<div class="bio"><div class="monogram">${w.author.split(' ').filter(x=>x!=='-').map(x=>x[0]).join('')}</div><div>${label(w.life)}<h2>${w.author}</h2><strong>${w.style}</strong><p>${w.bio}</p><b>Za širši pregled</b> · ${w.more}</div></div>${period(w.era)}`,
  ()=>`<div class="row"><h2>${w.poem?'Pesniška sredstva':'Slog in pripovedni postopki'}</h2><a class="external" href="#pojmovnik">Pojmovnik ${icon('right',17)}</a></div>
@@ -147,10 +155,12 @@ function tab(w,i){
  <details><summary>Še eno vprašanje za ponovitev ${icon('down')}</summary><p>${prompts[w.id-1][0]}</p><details><summary>Rešitev ${icon('down')}</summary><p>${prompts[w.id-1][1]}</p></details></details>${story?discussion(w.id):""}</section>`
  ]
  $('#content').innerHTML=content[i]()
+ if(i!==0)$('#content').insertAdjacentHTML('afterbegin','<div class="tools"><button data-who="1">'+(w.poem?'Glas in podobe':'Kdo je kdo?')+'</button><button data-dict>Slovarček</button></div>')
+ bindGuide(w,$('#content'))
  if(i===2&&w.poem&&matchMedia('(max-width:760px)').matches)$('[data-line]').after($('#reading'))
  if(story&&i===0){
    storyController=new AbortController()
-   mountStory(w.id,$('.story'),storyController.signal)
+   mountStory(w.id,$('.story'),storyController.signal,currentStep,i=>currentStep=i)
  }
  $('#next').innerHTML=(i<3?tabs[i+1]:w.id===13?'Preveri znanje':'Naslednje delo')+icon('right')
  $('#next').onclick=()=>{if(i<3){tab(w,i+1);$('.tabs').scrollIntoView()}else location.hash=w.id===13?'kviz':'delo/'+(w.id+1)}
@@ -191,7 +201,7 @@ function modes(){
 function films(){
  const covers={2:'kitchen',7:'trade',8:'bells',9:'children',11:'walk'}
  const list=works.filter(w=>stories[w.id])
- page('Animirane zgodbe','Pet del iz zapiskov v 27 prizorih. Izberi delo, pritisni Predvajaj ali podrsaj po sliki. Nato poskusi prizore razvrstiti po spominu.',
+ page('Animirane zgodbe','Najprej si oglej, kdo nastopa in zakaj se zgodba začne. Pod slikami lahko ob vsakem prizoru preveriš pomen besed in povezave med osebami.',
    `<div class="cards films">${list.map(w=>`<article><a class="card" href="#delo/${w.id}"><div class="cover"><img alt="" src="posters/${covers[w.id]}.jpg"><span class="film">${icon('play',14)} ${stories[w.id].frames.length} ${w.id===11?'prizori':'prizorov'}</span></div><div class="info">${tag(w)}<h3>${w.title}</h3><span>${w.author}</span><b>${icon('right',18)}</b></div></a></article>`).join('')}</div>`)
 }
 function progress(){
@@ -243,6 +253,7 @@ document.addEventListener('click',e=>{
  if('line'in d){
    document.querySelectorAll('[data-line]').forEach(x=>x.setAttribute('aria-pressed',x===b))
    $('#reading').innerHTML=readLine(w,+d.line)
+   explain($('#reading'),w.id)
    if(matchMedia('(max-width:760px)').matches){
      b.after($('#reading'))
      $('#reading').scrollIntoView({block:'nearest'})
@@ -253,6 +264,7 @@ document.addEventListener('click',e=>{
    document.querySelectorAll('[data-spot]').forEach(x=>x.setAttribute('aria-pressed',active&&x===b))
    const point=active?motifs[w.id-1][+d.spot]:null
    $('#meaning').textContent=point?point[1]:''
+   explain($('#meaning'),w.id)
    $('#view').dispatchEvent(new CustomEvent('spot',{detail:point}))
  }
  if('done'in d){toggle(done,w.id,'done');complete(w)}

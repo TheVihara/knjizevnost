@@ -34,7 +34,7 @@ export const stories = {
   },
   8: {
     frames: [
-      ['road','Za očetom proti Gorici','Po tolminskem uporu morajo ljudje v Gorico gledat kaznovanje upornikov. Za očetom Matkom se odpravi noseča Tina. Želi se posloviti od Janeza Gradnika, očeta svojega otroka, da bi otrok potem živel v miru.','Zgodovinska snov · Upor leta 1713, kaznovanje aprila 1714.'],
+      ['road','Za očetom proti Gorici','Po tolminskem uporu oblast ukaže možem, da morajo v Gorico gledat kaznovanje upornikov. Med možmi je Matko. Za njim gre njegova noseča hči Tina. Med obsojenci je Janez Gradnik, oče njenega otroka. Tina si želi, da bi slovo od Janeza otroku prineslo mir.','Zgodovinska snov · Upor leta 1713, kaznovanje aprila 1714.'],
       ['bells','Mrliški zvon','Pot je dolga. Tina je iz ure v uro bolj utrujena. Ko zasliši mrliški zvon, razume, da je Janez že obglavljen. Volja ji upade.','Stopnjevanje · Sprva jo zvon priganja, nato ji vzame upanje.'],
       ['sentry','Preprečeno slovo','Tina pri Pevmi želi poljubiti Janezovo glavo. Stražar ji to prepreči in jo odžene.','Hrepenenje · Spomni se Salome, ki je želela poljubiti Johanaanovo glavo.'],
       ['sleep','Zavetje v cerkvi','Izčrpana Tina se zateče v cerkev v Gorici. Tam prespi popoldne in vso noč.','Postanek · Med dvema napornima potema se čas za hip ustavi.'],
@@ -52,11 +52,11 @@ export const stories = {
     frames:[
       ['frame','Koča na Karnicah','Voranc in prijatelj se na sprehodu povzpneta do koče na Karnicah. Starka jima začne pripovedovati o propadu kmetije in o ljubezni med Meto in Ožbejem.','Okvirna pripoved · Kdo je starka? To izvemo šele na koncu.'],
       ['love','Meta in Ožbej','Na Karnicah živi star, bogat in mogočen rod Karničnikov. Najstarejši sin, dvajsetletni Ožbej, naj bi podedoval kmetijo. Na domačijo pride sedemnajstletna Meta. Zaljubita se.','Vložena pripoved · Revna služkinja in bogati dedič.'],
-      ['ban','Kazen in izgon','Meta zanosi. Karničnik to vidi kot sramoto za družino. Sina pretepe, Meto pa muči z gorečim predivom na dlaneh. Po rojstvu prvega otroka gre Meta služit daleč od Karnic.','Družbeni spor · Ugled posesti je očetu pomembnejši od ljubezni.'],
+      ['ban','Kazen in izgon','Meta zanosi. Karničnik to vidi kot sramoto za družino. Sina pretepe. Meti na dlaneh zažge predivo, vlakna za izdelavo niti. Po rojstvu prvega otroka gre Meta služit daleč od Karnic.','Družbeni spor · Ugled posesti je očetu pomembnejši od ljubezni.'],
       ['return','Čez dve leti','Meta se vrne in rodi drugega otroka. Karničniki jo skušajo prepričati, naj se Ožbeju odpove. Kaznujejo jo s petdesetimi udarci. Meta vztraja.','Števili za spomin · Dve leti in petdeset udarcev.'],
       ['army','Ožbejev beg','Ko skušajo enako kaznovati Ožbeja, pobegne. Vrne se pijan in oče ga pošlje v vojsko. Z Meto ostaneta povezana, vendar se ne smeta poročiti.','Nasprotje · Meta vztraja, Ožbej beži.'],
       ['lake','Jezero','Ožbej pogosto pije in nekega večera utone v jezeru. Iz prepovedane ljubezni se jima je rodilo devet otrok.','Prelom · Kaj bo z otroki brez očetove zaščite?'],
-      ['children','Devet samorastnikov','Otroci morajo zgodaj služit denar. Delajo kot hlapci, veliko se morajo naučiti sami in se znajti brez opore bogate rodbine. Meta jim vcepi ponos in vztrajnost.','Naslov · Kakor drevesa se ukoreninijo tudi v težkih razmerah.'],
+      ['children','Devet samorastnikov','Otroci morajo zgodaj začeti služiti denar. Kot hlapci delajo na tujih kmetijah. Veliko se morajo naučiti sami, saj jim bogata očetova družina ne pomaga. Meta jim vcepi ponos in vztrajnost.','Naslov · Kakor drevesa se ukoreninijo tudi v težkih razmerah.'],
       ['nana','Starkino ime','Pripoved se vrne k obiskovalcema. Starka je Nana, po zapiskih najstarejša Metina hči. Bogata kmetija je propadla, rod samorastnikov pa živi.','Vrnitev v okvir · Pripovedovalka je tudi del zgodbe.']
     ],
     map:[

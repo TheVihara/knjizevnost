@@ -10,6 +10,10 @@ V korenski mapi poženi `python3 -m http.server 8000 --directory docs` in odpri 
 
 Vsebina je v datotekah data.js, guide.js, poems.js in motifs.js. Povezave do besedil so na strani Viri in podatki. Štirje prepisi pesmi v javni domeni so povzeti po Wikiviru. Ilustracije so ustvarjene z umetno inteligenco.
 
+## Razlage ob branju
+
+Vseh 13 uvodov, povezave med osebami in namigi za 60 korakov so v `docs/guides.js`. Vrstni red korakov sledi `works.steps`. Portreti so v `docs/portraits.js`. Slovarček v `docs/words.js` vsebuje izraze iz posameznih del in skupne književne pojme. Prve tri razlage posameznega dela so vidne pred obnovo. Dodatne oblike besede za iskanje v besedilu so ločene z znakom `|`.
+
 ## Modeli
 
 Skript models.py je namenjen prazni seji Blenderja 5.3 v korenski mapi projekta. Ob zagonu odstrani predmete iz trenutne scene in znova izvozi modele v docs/models. Za prikaz se uporablja Three.js r180. Licence knjižnice in pisav DM Sans ter Lora so ob datotekah v mapi docs.

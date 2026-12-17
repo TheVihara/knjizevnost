@@ -1,4 +1,6 @@
 import {stories} from './stories.js'
+import {guides} from './guides.js'
+import {castKeys,fullStory,explain} from './learn.js'
 
 const path={
   play:'M7 4v16l13-8Z',pause:'M8 5v14M16 5v14',
@@ -24,7 +26,7 @@ export function discussion(id){
 
 export function storyboard(w){
   const {frames,map}=stories[w.id]
-  return `<section class="story" aria-label="Animirana obnova">
+  return `<section class="story" tabindex="-1" aria-label="Animirana obnova">
     <div class="projection">
       <div class="screen" role="img"></div>
       <div class="caption" aria-live="polite" aria-atomic="true"></div>
@@ -35,9 +37,9 @@ export function storyboard(w){
         <button data-next aria-label="Naslednji prizor">${icon('next')}</button>
       </div>
     </div>
-    <div class="strip" aria-label="Izberi prizor">${frames.map(([key,title],i)=>`<button data-frame="${i}" aria-label="${i+1}. ${title}"><img alt="" src="${poster(key)}"><span>${i+1}</span></button>`).join('')}</div>
+    <div class="strip" aria-label="Izberi prizor">${frames.map(([key,title],i)=>`<button data-frame="${i}" aria-label="${i+1}. ${title}"><img alt="" src="${poster(key)}"><span>${i+1}</span><b>${title}</b></button>`).join('')}</div>
+    <details class="transcript"><summary>Vsi prizori v slikah ${icon('more')}</summary>${fullStory(w)}</details>
     <details class="sequence"><summary>Sestavi ${w.poem?'pesem':'zgodbo'} po slikah ${icon('more')}</summary><p role="status"></p><div class="puzzle"></div></details>
-    <details class="transcript"><summary>Preberi celotno obnovo ${icon('more')}</summary>${frames.map(([,title,body],i)=>`<p><b>${i+1}. ${title}</b> · ${body}</p>`).join('')}</details>
     <section class="study"><div class="label">Po zapiskih</div><h2>${({2:'Dramski trikotnik',7:'Kako se spremeni vrednost?',8:'Tinina pot',9:'Zgodba v zgodbi',11:'Barvni kontrast'})[w.id]}</h2>${diagram(w.id)}
       <div class="studyGrid">${map.map(([title,text])=>`<div><h3>${title}</h3>${text}</div>`).join('')}</div>
     </section>
@@ -75,7 +77,7 @@ function puzzle(el,frames){
   reset()
 }
 
-export function mountStory(id,el,signal){
+export function mountStory(id,el,signal,initial,onStep){
   const {frames}=stories[id]
   const find=q=>el.querySelector(q),screen=find('.screen'),strip=find('.strip')
   const auto=find('[data-auto]'),next=find('[data-next]')
@@ -100,7 +102,10 @@ export function mountStory(id,el,signal){
     if(stage)stage.show(key)
     else screen.innerHTML=`<img alt="" src="${poster(key)}">`
     screen.setAttribute('aria-label',title+'. '+body)
-    find('.caption').innerHTML=`<div class="label">Prizor ${i+1} / ${frames.length} · Po zapiskih</div><h2>${title}</h2><p>${body}</p><aside>${hint}</aside>`
+    onStep(i)
+    const [where,why]=guides[id].beats[i]
+    find('.caption').innerHTML=`<div class="label">Prizor ${i+1} / ${frames.length} · Po zapiskih</div><h2>${title}</h2><div class="where">${where}</div>${castKeys(id,i)}<p>${body}</p><aside>${why}</aside><div class="clue">${hint}</div>`
+    explain(find('.caption'),id)
     if(delta&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       for(const node of [screen,find('.caption')]){
         node.animate([{opacity:.34,transform:'translateX('+Math.sign(delta)*23+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:320,easing:'ease-out'})
@@ -156,7 +161,10 @@ export function mountStory(id,el,signal){
   observer.observe(screen)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal})
   signal.addEventListener('abort',()=>{clearTimeout(timer);observer.disconnect()},{once:true})
-  show(0)
+  el.addEventListener('reading',pause)
+  el.addEventListener('select-step',e=>show(e.detail))
+  find('.transcript').ontoggle=()=>{if(find('.transcript').open)pause()}
+  show(initial)
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     find('[data-replay]').hidden=true
     return
